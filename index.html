@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1c435c;         /* 医療の信頼感・視認性の高い深いネイビー */
+      --primary: #1c435c;
       --primary-light: #2d5d7b;
-      --accent: #b0915f;          /* 洋館・真鍮・院内照明に調和するシャンパンゴールド */
+      --accent: #b0915f;
       --accent-soft: #dfd3be;
-      --bg-cream: #f8f5ef;        /* 院内ソファや外壁に調和する温かなアイボリー */
+      --bg-cream: #f8f5ef;
       --bg-warm: #f2ece1;
       --bg-white: #ffffff;
       --text-main: #2b2e32;
@@ -52,6 +52,11 @@
     img {
       max-width: 100%;
       display: block;
+    }
+
+    /* ★ページ内リンク時に固定ヘッダーと重ならないための余白設定 */
+    section[id] {
+      scroll-margin-top: 145px;
     }
 
     .container {
@@ -162,9 +167,7 @@
       gap: 20px;
     }
 
-    .header-tel {
-      text-align: right;
-    }
+    .header-tel { text-align: right; }
 
     .header-tel-label {
       font-size: 11px;
@@ -191,9 +194,7 @@
       transition: all 0.2s;
     }
 
-    .btn-header:hover {
-      background-color: var(--primary-light);
-    }
+    .btn-header:hover { background-color: var(--primary-light); }
 
     .nav-bar {
       background-color: var(--primary);
@@ -217,11 +218,9 @@
       transition: background 0.2s;
     }
 
-    .nav-list a:hover {
-      background-color: rgba(255,255,255,0.12);
-    }
+    .nav-list a:hover { background-color: rgba(255,255,255,0.12); }
 
-    /* メインビジュアル（洋館外観＋待合室2枚構成） */
+    /* メインビジュアル */
     .hero {
       position: relative;
       background: linear-gradient(180deg, var(--bg-cream) 0%, #f4efe6 100%);
@@ -239,6 +238,7 @@
     .hero-emblem {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       background: #fff;
       border: 1px solid var(--accent-soft);
@@ -308,7 +308,6 @@
     .btn-primary:hover { opacity: 0.9; }
     .btn-outline:hover { background-color: #eef3f7; }
 
-    /* 2枚組コラージュフレーム */
     .hero-visual {
       position: relative;
       padding-bottom: 36px;
@@ -399,15 +398,19 @@
     .news-list { list-style: none; }
 
     .news-item {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px dashed var(--border);
       font-size: 14px;
     }
 
     .news-item:last-child { border-bottom: none; }
+
+    .news-item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
     .news-date {
       color: var(--text-sub);
@@ -425,7 +428,20 @@
       white-space: nowrap;
     }
 
-    /* 3つの特長（クラシック二重枠カード） */
+    .news-title-text {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .news-body-text {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+      padding-left: 2px;
+      white-space: pre-line;
+    }
+
+    /* 3つの特長 */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -466,7 +482,7 @@
       color: var(--text-sub);
     }
 
-    /* 院内の雰囲気・設備ギャラリー（新設） */
+    /* 院内ギャラリー */
     .gallery-intro {
       text-align: center;
       max-width: 720px;
@@ -503,13 +519,9 @@
       transition: transform 0.3s;
     }
 
-    .gallery-item:hover .gallery-photo img {
-      transform: scale(1.03);
-    }
+    .gallery-item:hover .gallery-photo img { transform: scale(1.03); }
 
-    .gallery-caption {
-      padding: 14px 14px 16px;
-    }
+    .gallery-caption { padding: 14px 14px 16px; }
 
     .gallery-caption h3 {
       font-family: var(--font-serif);
@@ -541,7 +553,7 @@
       border-radius: 20px;
     }
 
-    /* 院長メッセージ（顔写真なし・イラスト活用） */
+    /* 院長メッセージ */
     .message-grid {
       display: grid;
       grid-template-columns: 1fr 1.2fr;
@@ -715,6 +727,13 @@
       margin-bottom: 6px;
     }
 
+    .doctor-spec {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
     .doctor-affil {
       font-size: 13px;
       color: var(--text-sub);
@@ -756,6 +775,23 @@
       padding-left: 12px;
     }
 
+    .calendar-wrapper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .calendar-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .calendar-placeholder {
       background: var(--bg-cream);
       border: 2px dashed var(--accent-soft);
@@ -764,7 +800,13 @@
       text-align: center;
       color: var(--text-sub);
       font-size: 13.5px;
-      margin-top: 20px;
+    }
+
+    .calendar-iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      border-radius: 4px;
     }
 
     .access-card {
@@ -794,14 +836,14 @@
       margin-top: 16px;
       border-radius: 4px;
       overflow: hidden;
-      height: 190px;
-      background: var(--bg-cream);
+      height: 240px;
       border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-sub);
-      font-size: 13px;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .pdf-box {
@@ -841,12 +883,16 @@
       font-size: 12px;
     }
 
-    /* レスポンシブ（スマホ・タブレット対応） */
+    /* レスポンシブ */
     @media (max-width: 900px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 768px) {
+      /* スマホ時は画面を広く保つためヘッダー固定を解除 */
+      .header { position: static; }
+      section[id] { scroll-margin-top: 20px; }
+
       .header-top { flex-direction: column; gap: 10px; text-align: center; }
       .header-contact { flex-direction: column; gap: 8px; }
       .header-tel { text-align: center; }
@@ -865,7 +911,6 @@
       .hero-visual { padding-left: 12px; padding-bottom: 28px; }
       .hero-photo-sub { width: 52%; }
       .news-box { padding: 18px; margin-top: 0; }
-      .news-item { flex-direction: column; gap: 4px; }
       .pdf-box { flex-direction: column; text-align: center; }
     }
 
@@ -904,13 +949,13 @@
     </nav>
   </header>
 
-  <!-- メインビジュアル（外観＋待合室の2枚組） -->
+  <!-- メインビジュアル -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="hero-emblem">
           <span class="hero-emblem-en">La Fleur.</span>
-          <span>JR帖佐駅 徒歩9分 ／ 駐車場47台完備</span>
+          <span>南国交通バス「十日町」徒歩約4分 ／ 駐車場47台完備</span>
         </div>
         <h1 class="hero-title">心安らぐ空間で、<br>専門医の連携と確かな診療を。</h1>
         <p class="hero-desc">
@@ -922,47 +967,49 @@
         </div>
       </div>
 
-      <!-- 2枚組コラージュ：奥に洋館風の外観、手前に明るい待合室 -->
       <div class="hero-visual">
         <div class="hero-photo-main">
-          <img src="images/exterior.jpg" alt="たかひろ眼科の洋館風の外観"
+          <img src="images/exterior.webp" alt="たかひろ眼科の洋館風の外観"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="img-placeholder" style="display:none;">
             <strong>【外観写真（大）】</strong><br>
-            7枚目：洋館風の外観<br>
-            （images/exterior.jpg）
+            images/exterior.webp
           </div>
         </div>
         <div class="hero-photo-sub">
-          <img src="images/waiting-room.jpg" alt="シャンデリアのある上品で落ち着いた待合室"
+          <img src="images/waiting-room.webp" alt="シャンデリアのある上品で落ち着いた待合室"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="img-placeholder" style="display:none;">
             <strong>【待合室（小）】</strong><br>
-            3枚目：明るい待合室<br>
-            （images/waiting-room.jpg）
+            images/waiting-room.webp
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- お知らせ（公開後はmicroCMS連携で簡単更新） -->
+  <!-- お知らせ（microCMS連携エリア） -->
   <div class="container">
     <div class="news-box">
       <div class="news-header">
         <h2>お知らせ</h2>
-        <span class="news-note">※公開後はクリニック側で簡単更新できます</span>
+        <span class="news-note" id="news-status">最新の診療情報・休診案内</span>
       </div>
-      <ul class="news-list">
+      <ul class="news-list" id="news-list">
+        <!-- microCMS未設定時に表示される仮のお知らせ -->
         <li class="news-item">
-          <span class="news-date">2026.11.18</span>
-          <span class="news-tag">特別手術</span>
-          <span>特別手術日・専門外来のスケジュールを更新いたしました。</span>
+          <div class="news-item-top">
+            <span class="news-date">2026.11.25</span>
+            <span class="news-tag">特別手術</span>
+            <span class="news-title-text">特別手術日・専門外来のスケジュールを更新いたしました。</span>
+          </div>
         </li>
         <li class="news-item">
-          <span class="news-date">2026.11.01</span>
-          <span class="news-tag">お知らせ</span>
-          <span>たかひろ眼科の公式ホームページを公開準備中です。</span>
+          <div class="news-item-top">
+            <span class="news-date">2026.11.01</span>
+            <span class="news-tag">お知らせ</span>
+            <span class="news-title-text">たかひろ眼科の公式ホームページを公開準備中です。</span>
+          </div>
         </li>
       </ul>
     </div>
@@ -1001,7 +1048,7 @@
     </div>
   </section>
 
-  <!-- 院内のご案内・設備ギャラリー（新設） -->
+  <!-- 院内のご案内・設備ギャラリー -->
   <section id="gallery" class="section section-cream">
     <div class="container">
       <div class="section-header">
@@ -1015,9 +1062,9 @@
       <div class="gallery-grid">
         <div class="gallery-item">
           <div class="gallery-photo">
-            <img src="images/waiting-room-sub.jpg" alt="広々とした清潔感のある待合室と受付"
+            <img src="images/waiting-room-sub.webp" alt="広々とした清潔感のある待合室と受付"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">5枚目：待合室（別角度）<br>images/waiting-room-sub.jpg</div>
+            <div class="img-placeholder" style="display:none;">images/waiting-room-sub.webp</div>
           </div>
           <div class="gallery-caption">
             <h3>開放的で明るい待合室</h3>
@@ -1027,9 +1074,9 @@
 
         <div class="gallery-item">
           <div class="gallery-photo">
-            <img src="images/consultation-room.jpg" alt="クラシカルな家具のある落ち着いたご相談スペース"
+            <img src="images/consultation-room.webp" alt="クラシカルな家具のある落ち着いたご相談スペース"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">6枚目：相談スペース<br>images/consultation-room.jpg</div>
+            <div class="img-placeholder" style="display:none;">images/consultation-room.webp</div>
           </div>
           <div class="gallery-caption">
             <h3>落ち着いたご説明スペース</h3>
@@ -1039,9 +1086,9 @@
 
         <div class="gallery-item">
           <div class="gallery-photo">
-            <img src="images/recovery-room.jpg" alt="日帰り手術の前後にお休みいただける回復室"
+            <img src="images/recovery-room.webp" alt="日帰り手術の前後にお休みいただける回復室"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">ドライブ内：回復室<br>images/recovery-room.jpg</div>
+            <div class="img-placeholder" style="display:none;">images/recovery-room.webp</div>
           </div>
           <div class="gallery-caption">
             <h3>日帰り手術用の回復室</h3>
@@ -1051,13 +1098,13 @@
 
         <div class="gallery-item">
           <div class="gallery-photo">
-            <img src="images/exterior-sign.jpg" alt="たかひろ眼科の玄関とLa Fleur.の案内看板"
+            <img src="images/parking.webp" alt="たかひろ眼科の広い無料駐車場と建物外観"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">8枚目：玄関と看板<br>images/exterior-sign.jpg</div>
+            <div class="img-placeholder" style="display:none;">images/parking.webp</div>
           </div>
           <div class="gallery-caption">
-            <h3>玄関・47台分の無料駐車場</h3>
-            <p>お車でも安心してご来院いただけるよう、広い無料駐車場をご用意しています。</p>
+            <h3>47台分の広い無料駐車場</h3>
+            <p>お車でも安心してご来院いただけるよう、ゆったりとした無料駐車場をご用意しています。</p>
           </div>
         </div>
       </div>
@@ -1072,16 +1119,13 @@
     </div>
   </section>
 
-  <!-- 院長のご挨拶（顔写真なし・イラスト＋専門医資格明記） -->
+  <!-- 院長のご挨拶 -->
   <section class="section">
     <div class="container message-grid">
       <div class="message-img">
-        <img src="images/consultation-illust.png" alt="患者様に丁寧にご説明するイメージイラスト"
+        <img src="images/consultation-illust.webp" alt="患者様に丁寧にご説明するイメージイラスト"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="img-placeholder" style="display:none;">
-          <strong>【診察説明イラスト】</strong><br>
-          （images/consultation-illust.png）
-        </div>
+        <div class="img-placeholder" style="display:none;">images/consultation-illust.webp</div>
       </div>
       <div>
         <span class="section-en">Greeting</span>
@@ -1131,7 +1175,6 @@
         </div>
       </div>
 
-      <!-- 日帰り手術の流れ -->
       <div class="flow-box">
         <h3 class="flow-title">日帰り手術の流れ（火曜午後 ／ 金・土曜も不定期実施）</h3>
         <div class="flow-steps">
@@ -1181,7 +1224,8 @@
         <div class="doctor-card">
           <div class="doctor-dept">特別外来</div>
           <div class="doctor-name">大野 新一郎 先生</div>
-          <div class="doctor-affil">ほしあい眼科／元・佐賀大学医学部眼科講師</div>
+          <div class="doctor-spec">専門分野：小児眼科</div>
+          <div class="doctor-affil">元・佐賀大学医学部眼科講師 ／ ハーバード大学・ボストン小児病院 博士研究員</div>
         </div>
         <div class="doctor-card">
           <div class="doctor-dept">特別手術</div>
@@ -1244,11 +1288,16 @@
             ※お支払いについて：クレジットカードでのお支払いは対応しておりません（現金のみ）。
           </p>
 
-          <!-- Googleカレンダー埋め込み枠 -->
-          <div class="calendar-placeholder" style="background:#fff;">
-            <strong>【診療カレンダー・特別手術日（Googleカレンダー埋め込み枠）】</strong><br>
-            公開時はここにGoogleカレンダーが埋め込まれ、<br>
-            クリニック側から休診日や特別手術日をスマホ・PCで更新できるようになります。
+          <!-- Googleカレンダー埋め込みエリア -->
+          <div class="calendar-wrapper">
+            <h3 class="calendar-title">診療カレンダー・特別手術日のご案内</h3>
+            <div id="google-calendar-area">
+              <div class="calendar-placeholder">
+                <strong>【診療カレンダー準備中】</strong><br>
+                公開時はここにGoogleカレンダーが表示され、<br>
+                休診日や特別手術日をクリニック側で更新できるようになります。
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1261,21 +1310,32 @@
             <dt>電話番号 / FAX</dt>
             <dd>TEL：0995-55-6000 ／ FAX：0995-55-6622</dd>
             <dt>アクセス・駐車場</dt>
-            <dd>JR日豊本線「帖佐駅」より徒歩9分 ／ 駐車場47台（無料）</dd>
+            <dd>
+              南国交通バス「十日町」より徒歩約4分<br>
+              JR日豊本線「帖佐駅」より徒歩約9分<br>
+              駐車場 47台完備（無料）
+            </dd>
             <dt>院内設備</dt>
             <dd>全面禁煙・院内バリアフリー・エレベーター・車椅子設置・車椅子対応トイレ</dd>
           </dl>
 
+          <!-- Googleマップ埋め込み（姶良市東餅田433-13 たかひろ眼科） -->
           <div class="map-box">
-            <span>Googleマップ埋め込みエリア（姶良市東餅田433番13）</span>
+            <iframe
+              title="たかひろ眼科 アクセスマップ"
+              src="https://maps.google.com/maps?q=たかひろ眼科+鹿児島県姶良市東餅田433番13&t=m&z=16&output=embed&iwloc=near"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
           </div>
 
+          <!-- 問診票PDF（questionnaire.pdf をindex.htmlと同じフォルダに置く） -->
           <div class="pdf-box">
             <div style="font-size:13.5px;">
               <strong>初診の方へ（問診票ダウンロード）</strong><br>
               <span style="color:var(--text-sub); font-size:12px;">事前に印刷・ご記入いただくと受付がスムーズです</span>
             </div>
-            <a href="#" class="btn-outline" style="padding:9px 16px; font-size:13px;" onclick="alert('公開時に問診票PDFへリンクします'); return false;">問診票 PDF</a>
+            <a href="questionnaire.pdf" target="_blank" rel="noopener" class="btn-outline" style="padding:9px 16px; font-size:13px;">問診票 PDF</a>
           </div>
         </div>
       </div>
@@ -1301,5 +1361,88 @@
     </div>
   </footer>
 
+  <!-- =========================================================
+       ★ 来週、先生のアカウント設定後にここだけ書き換えます
+       ========================================================= -->
+  <script>
+    const CLINIC_CONFIG = {
+      // ① Googleカレンダーの公開ID（例: "abc123xyz@group.calendar.google.com"）
+      googleCalendarId: "",
+
+      // ② microCMSのサービスID（例: "takahiro-ganka" ※URLの〇〇.microcms.ioの部分）
+      microcmsServiceDomain: "",
+
+      // ③ microCMSのGET専用APIキー（読み取り専用キー）
+      microcmsApiKey: "",
+
+      // ④ microCMSのエンドポイント名（手順書通りに作れば "news" のままでOK）
+      microcmsEndpoint: "news"
+    };
+
+    // HTMLエスケープ処理（安全対策）
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 日付フォーマット（2026-11-25T... → 2026.11.25）
+    function formatDate(isoString) {
+      if (!isoString) return "";
+      const d = new Date(isoString);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}.${m}.${day}`;
+    }
+
+    // Googleカレンダーの読み込み
+    if (CLINIC_CONFIG.googleCalendarId) {
+      const calArea = document.getElementById("google-calendar-area");
+      const src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CLINIC_CONFIG.googleCalendarId)}&ctz=Asia%2FTokyo&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
+      calArea.innerHTML = `<iframe class="calendar-iframe" src="${src}" title="たかひろ眼科 診療カレンダー"></iframe>`;
+    }
+
+    // microCMSからお知らせを取得
+    if (CLINIC_CONFIG.microcmsServiceDomain && CLINIC_CONFIG.microcmsApiKey) {
+      const url = `https://${CLINIC_CONFIG.microcmsServiceDomain}.microcms.io/api/v1/${CLINIC_CONFIG.microcmsEndpoint}?limit=5&orders=-publishedAt`;
+      fetch(url, {
+        headers: { "X-MICROCMS-API-KEY": CLINIC_CONFIG.microcmsApiKey }
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Fetch failed");
+        return res.json();
+      })
+      .then(data => {
+        const listEl = document.getElementById("news-list");
+        if (!data.contents || data.contents.length === 0) {
+          listEl.innerHTML = `<li class="news-item">現在、新しいお知らせはありません。</li>`;
+          return;
+        }
+        listEl.innerHTML = data.contents.map(item => {
+          const dateStr = formatDate(item.publishedAt || item.createdAt);
+          const cat = Array.isArray(item.category) ? item.category[0] : (item.category || "お知らせ");
+          const bodyHtml = item.body ? `<div class="news-body-text">${escapeHTML(item.body)}</div>` : "";
+          return `
+            <li class="news-item">
+              <div class="news-item-top">
+                <span class="news-date">${escapeHTML(dateStr)}</span>
+                <span class="news-tag">${escapeHTML(cat)}</span>
+                <span class="news-title-text">${escapeHTML(item.title)}</span>
+              </div>
+              ${bodyHtml}
+            </li>
+          `;
+        }).join("");
+      })
+      .catch(() => {
+        // 通信エラー時はデフォルト表示を維持
+      });
+    }
+  </script>
 </body>
 </html>
