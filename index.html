@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="鹿児島県姶良市の「たかひろ眼科」。一般眼科診療をはじめ、白内障や眼瞼下垂の日帰り手術、各分野の専門医による専門外来を行っています。駐車場47台完備。">
   <!-- ▼ 試作・確認中のため検索エンジンに表示させない設定（本公開時にこの1行を削除します） -->
   <meta name="robots" content="noindex, nofollow">
   <title>たかひろ眼科｜鹿児島県姶良市・白内障・眼瞼下垂の日帰り手術</title>
@@ -13,7 +14,8 @@
     :root {
       --primary: #1c435c;
       --primary-light: #2d5d7b;
-      --accent: #b0915f;
+      --accent: #b0915f;          /* 装飾線・枠線用ゴールド */
+      --accent-text: #7d6237;     /* 文字用ゴールド（WCAG AA 4.5:1以上確保） */
       --accent-soft: #dfd3be;
       --bg-cream: #f8f5ef;
       --bg-warm: #f2ece1;
@@ -54,7 +56,33 @@
       display: block;
     }
 
-    /* ★ページ内リンク時に固定ヘッダーと重ならないための余白設定 */
+    /* キーボードフォーカス表示（アクセシビリティ対応） */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .nav-list a:focus-visible {
+      outline-color: var(--accent-soft);
+      outline-offset: -3px;
+    }
+
+    /* スクリーンリーダー専用テキスト */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ページ内リンク時に固定ヘッダーと重ならないための余白設定 */
     section[id] {
       scroll-margin-top: 145px;
     }
@@ -86,7 +114,7 @@
       font-size: 16px;
       font-style: italic;
       letter-spacing: 0.14em;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
       margin-bottom: 4px;
     }
@@ -138,9 +166,9 @@
 
     .logo-en {
       font-family: var(--font-en);
-      font-size: 13px;
+      font-size: 13.5px;
       font-style: italic;
-      color: var(--accent);
+      color: var(--accent-text);
       letter-spacing: 0.08em;
       font-weight: 600;
       line-height: 1.2;
@@ -191,7 +219,7 @@
       font-size: 13px;
       font-weight: 500;
       border: 1px solid var(--primary);
-      transition: all 0.2s;
+      transition: background-color 0.2s;
     }
 
     .btn-header:hover { background-color: var(--primary-light); }
@@ -215,7 +243,7 @@
       padding: 11px 20px;
       font-size: 13.5px;
       letter-spacing: 0.05em;
-      transition: background 0.2s;
+      transition: background-color 0.2s;
     }
 
     .nav-list a:hover { background-color: rgba(255,255,255,0.12); }
@@ -256,7 +284,7 @@
       font-family: var(--font-en);
       font-style: italic;
       font-size: 15px;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
     }
 
@@ -302,7 +330,7 @@
       font-size: 14px;
       font-weight: 700;
       display: inline-block;
-      transition: background 0.2s;
+      transition: background-color 0.2s;
     }
 
     .btn-primary:hover { opacity: 0.9; }
@@ -348,19 +376,27 @@
     .img-placeholder {
       width: 100%;
       height: 100%;
-      display: flex;
+      display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       background: linear-gradient(135deg, #ede7db 0%, #dcd3c3 100%);
-      color: #635c51;
+      color: #544d43;
       font-size: 12.5px;
       text-align: center;
       padding: 14px;
       line-height: 1.5;
     }
 
+    .img-placeholder.is-visible {
+      display: flex;
+    }
+
     /* お知らせ */
+    .news-section {
+      padding: 0;
+    }
+
     .news-box {
       background: #fff;
       border: 1px solid var(--border);
@@ -381,6 +417,8 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .news-header h2 {
@@ -391,7 +429,7 @@
 
     .news-note {
       font-size: 12px;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 500;
     }
 
@@ -462,8 +500,8 @@
     .feature-num {
       font-family: var(--font-en);
       font-style: italic;
-      font-size: 15px;
-      color: var(--accent);
+      font-size: 16px;
+      color: var(--accent-text);
       font-weight: 600;
       margin-bottom: 6px;
       display: block;
@@ -601,8 +639,8 @@
     .message-qual {
       display: block;
       font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
+      color: var(--accent-text);
+      font-weight: 600;
     }
 
     /* 診療・日帰り手術 */
@@ -713,8 +751,8 @@
     }
 
     .doctor-dept {
-      font-size: 12px;
-      color: var(--accent);
+      font-size: 12.5px;
+      color: var(--accent-text);
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -761,18 +799,23 @@
       text-align: center;
     }
 
-    .schedule-table th {
+    .schedule-table thead th {
       background-color: var(--primary);
       color: #fff;
       font-weight: 500;
     }
 
-    .schedule-table td.time-col {
+    .schedule-table tbody th.time-col {
       background-color: var(--bg-cream);
       font-weight: 700;
       color: var(--primary);
       text-align: left;
       padding-left: 12px;
+    }
+
+    .schedule-note {
+      font-size: 13px;
+      color: var(--text-sub);
     }
 
     .calendar-wrapper {
@@ -832,6 +875,13 @@
       border-bottom: 1px solid #f0ede6;
     }
 
+    .tel-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .map-box {
       margin-top: 16px;
       border-radius: 4px;
@@ -858,6 +908,20 @@
       gap: 12px;
     }
 
+    .pdf-info { font-size: 13.5px; }
+
+    .pdf-sub {
+      color: var(--text-sub);
+      font-size: 12px;
+      display: block;
+    }
+
+    .btn-pdf {
+      padding: 9px 16px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
     /* フッター */
     .footer {
       background-color: var(--primary);
@@ -876,10 +940,30 @@
       border-bottom: 1px solid rgba(255,255,255,0.18);
     }
 
+    .footer-en {
+      font-family: var(--font-en);
+      font-style: italic;
+      color: var(--accent-soft);
+      font-size: 14px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-tel-link {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .footer-copy {
       text-align: center;
       padding-top: 20px;
-      color: rgba(255,255,255,0.72);
+      color: rgba(255,255,255,0.78);
       font-size: 12px;
     }
 
@@ -889,7 +973,6 @@
     }
 
     @media (max-width: 768px) {
-      /* スマホ時は画面を広く保つためヘッダー固定を解除 */
       .header { position: static; }
       section[id] { scroll-margin-top: 20px; }
 
@@ -917,6 +1000,15 @@
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
     }
+
+    /* モーション軽減設定への配慮 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -937,7 +1029,7 @@
         <a href="#access" class="btn-header">診療時間・アクセス</a>
       </div>
     </div>
-    <nav class="nav-bar">
+    <nav class="nav-bar" aria-label="メインナビゲーション">
       <ul class="nav-list">
         <li><a href="#">ホーム</a></li>
         <li><a href="#features">当院の特長</a></li>
@@ -949,407 +1041,402 @@
     </nav>
   </header>
 
-  <!-- メインビジュアル -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-emblem">
-          <span class="hero-emblem-en">La Fleur.</span>
-          <span>南国交通バス「十日町」徒歩約4分 ／ 駐車場47台完備</span>
-        </div>
-        <h1 class="hero-title">心安らぐ空間で、<br>専門医の連携と確かな診療を。</h1>
-        <p class="hero-desc">
-          たかひろ眼科では、一般眼科診療をはじめ、白内障や眼瞼下垂の日帰り手術に力を入れています。落ち着きのある院内環境と各分野の専門医との連携体制を整え、地域の皆さまの大切な視力をお守りします。
-        </p>
-        <div class="hero-actions">
-          <a href="#surgery" class="btn-primary">日帰り手術のご案内</a>
-          <a href="#access" class="btn-outline">初診の方・問診票</a>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-photo-main">
-          <img src="images/exterior.webp" alt="たかひろ眼科の洋館風の外観"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="img-placeholder" style="display:none;">
-            <strong>【外観写真（大）】</strong><br>
-            images/exterior.webp
-          </div>
-        </div>
-        <div class="hero-photo-sub">
-          <img src="images/waiting-room.webp" alt="シャンデリアのある上品で落ち着いた待合室"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="img-placeholder" style="display:none;">
-            <strong>【待合室（小）】</strong><br>
-            images/waiting-room.webp
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- お知らせ（microCMS連携エリア） -->
-  <div class="container">
-    <div class="news-box">
-      <div class="news-header">
-        <h2>お知らせ</h2>
-        <span class="news-note" id="news-status">最新の診療情報・休診案内</span>
-      </div>
-      <ul class="news-list" id="news-list">
-        <!-- microCMS未設定時に表示される仮のお知らせ -->
-        <li class="news-item">
-          <div class="news-item-top">
-            <span class="news-date">2026.11.25</span>
-            <span class="news-tag">特別手術</span>
-            <span class="news-title-text">特別手術日・専門外来のスケジュールを更新いたしました。</span>
-          </div>
-        </li>
-        <li class="news-item">
-          <div class="news-item-top">
-            <span class="news-date">2026.11.01</span>
-            <span class="news-tag">お知らせ</span>
-            <span class="news-title-text">たかひろ眼科の公式ホームページを公開準備中です。</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 当院の3つの特長 -->
-  <section id="features" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-en">Features</span>
-        <h2 class="section-title">たかひろ眼科の3つの特長</h2>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <span class="feature-num">Feature 01</span>
-          <h3 class="feature-title">各分野の専門医による<br>外来・特別手術体制</h3>
-          <p class="feature-text">
-            一人の医師がすべての治療を担うのではなく、神経眼科・網膜疾患・涙道・眼瞼など各領域に精通した医師を大学病院や専門病院から招聘し、専門性の高い診療を行っています。
-          </p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">Feature 02</span>
-          <h3 class="feature-title">「家族に受けさせたい」と<br>思える誠実な医療</h3>
-          <p class="feature-text">
-            「自分や自分の家族が手術を受ける際に、心から信頼できる術者に委ねたい」という想いを原点に、適切な術前検査と負担の少ない丁寧な日帰り手術を追求しています。
-          </p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">Feature 03</span>
-          <h3 class="feature-title">大学病院・基幹病院との<br>強固な病診連携</h3>
-          <p class="feature-text">
-            鹿児島大学病院や地域の基幹病院とのネットワークを活かし、より高度な検査や入院加療が必要な際も、専門外来へ迅速におつなぎできる連携体制を整えています。
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 院内のご案内・設備ギャラリー -->
-  <section id="gallery" class="section section-cream">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-en">Clinic Atmosphere</span>
-        <h2 class="section-title">院内のご案内・設備</h2>
-      </div>
-      <p class="gallery-intro">
-        患者さまが診察や手術の前後を緊張せずリラックスしてお過ごしいただけるよう、温かみのある空間づくりとバリアフリー設備を整えております。
-      </p>
-
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <div class="gallery-photo">
-            <img src="images/waiting-room-sub.webp" alt="広々とした清潔感のある待合室と受付"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">images/waiting-room-sub.webp</div>
-          </div>
-          <div class="gallery-caption">
-            <h3>開放的で明るい待合室</h3>
-            <p>シャンデリアや柔らかな照明が心地よい、ゆったりとお待ちいただける空間です。</p>
-          </div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="gallery-photo">
-            <img src="images/consultation-room.webp" alt="クラシカルな家具のある落ち着いたご相談スペース"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">images/consultation-room.webp</div>
-          </div>
-          <div class="gallery-caption">
-            <h3>落ち着いたご説明スペース</h3>
-            <p>手術前のご相談やご説明も、周囲を気にせず落ち着いてお話しいただけます。</p>
-          </div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="gallery-photo">
-            <img src="images/recovery-room.webp" alt="日帰り手術の前後にお休みいただける回復室"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">images/recovery-room.webp</div>
-          </div>
-          <div class="gallery-caption">
-            <h3>日帰り手術用の回復室</h3>
-            <p>手術の前後にリクライニングチェアやベッドでゆっくりお休みいただけます。</p>
-          </div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="gallery-photo">
-            <img src="images/parking.webp" alt="たかひろ眼科の広い無料駐車場と建物外観"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="img-placeholder" style="display:none;">images/parking.webp</div>
-          </div>
-          <div class="gallery-caption">
-            <h3>47台分の広い無料駐車場</h3>
-            <p>お車でも安心してご来院いただけるよう、ゆったりとした無料駐車場をご用意しています。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="facility-badges">
-        <span class="facility-badge">✓ 院内全面バリアフリー</span>
-        <span class="facility-badge">✓ エレベーター完備</span>
-        <span class="facility-badge">✓ 車椅子設置・対応トイレ</span>
-        <span class="facility-badge">✓ 敷地内全面禁煙</span>
-        <span class="facility-badge">✓ 難病指定医配置</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 院長のご挨拶 -->
-  <section class="section">
-    <div class="container message-grid">
-      <div class="message-img">
-        <img src="images/consultation-illust.webp" alt="患者様に丁寧にご説明するイメージイラスト"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="img-placeholder" style="display:none;">images/consultation-illust.webp</div>
-      </div>
-      <div>
-        <span class="section-en">Greeting</span>
-        <h2 class="message-lead">これまでの経験を活かし、<br>姶良市の皆さまの目の健康を守ります。</h2>
-        <p class="message-body">
-          岩手医科大学を卒業後、鹿児島大学眼科や埼玉県の栗原眼科病院にて、目の病気の診断から治療、手術まで幅広く経験を積んでまいりました。現在はここ姶良市で開業し、地域の皆さまに安心してご相談いただける眼科医療を目指しております。<br><br>
-          院内は全面バリアフリー・エレベーター完備で、手術後の回復室もご用意しております。見え方の違和感や目のことでお困りの際は、どうぞお気軽にご相談ください。
-        </p>
-        <p class="message-sign">
-          <span class="message-qual">日本眼科学会認定 眼科専門医</span>
-          たかひろ眼科 院長　福島 孝弘
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 診療・日帰り手術 -->
-  <section id="surgery" class="section section-cream">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-en">Medical &amp; Surgery</span>
-        <h2 class="section-title">力を入れている診療・日帰り手術</h2>
-      </div>
-
-      <div class="surgery-cards">
-        <div class="surgery-card">
-          <h3>白内障手術（日帰り）</h3>
-          <p>
-            濁った水晶体を取り除き、人工の眼内レンズを挿入する手術です。患者さまの生活スタイルに合わせて単焦点レンズ（保険適用）および多焦点レンズ（選定療養）をお選びいただけます。
-          </p>
-          <div class="surgery-meta">
-            <strong>手術時間の目安：</strong>約10分前後<br>
-            <strong>多焦点眼内レンズ（選定療養）：</strong>片眼 35万〜39万円［税込］<br>
-            <small>※多焦点レンズは夜間の光のにじみ（ハロー・グレア）等が生じる場合があります。適応は検査のうえ医師がご説明します。</small>
-          </div>
-        </div>
-
-        <div class="surgery-card">
-          <h3>眼瞼下垂（がんけんかすい）手術</h3>
-          <p>
-            まぶたが下がって視界が狭くなったり、肩こりや頭痛の原因にもなる眼瞼下垂に対する手術です。機能面の改善を重視し、丁寧な診察のうえで治療方針をご案内します。
-          </p>
-          <div class="surgery-meta">
-            <strong>手術時間の目安：</strong>約20分前後<br>
-            <strong>麻酔・緊張軽減：</strong>点眼麻酔や局所麻酔に加え、状態に応じて抗不安薬の静脈注射を行い、リラックスした状態で受けていただけます。
-          </div>
-        </div>
-      </div>
-
-      <div class="flow-box">
-        <h3 class="flow-title">日帰り手術の流れ（火曜午後 ／ 金・土曜も不定期実施）</h3>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <span class="flow-step-badge">STEP 1</span>
-            <h4>ご予約・術前検査・レンズ選択</h4>
-            <p>眼の詳しいデータ測定や血液検査を行います。安全確認のため必要に応じて内科受診をお願いする場合があります。白内障の場合はレンズの種類を選択します。</p>
-          </div>
-          <div class="flow-step">
-            <span class="flow-step-badge">STEP 2</span>
-            <h4>手術当日（滞在目安：2〜3時間）</h4>
-            <p>抗不安薬の静脈注射等で緊張を和らげ、負担を抑えて手術を行います。回復室でゆっくりお休みいただいた後、ご帰宅いただきます。（※遠方の方は近隣ホテル泊での対応も可能です）</p>
-          </div>
-          <div class="flow-step">
-            <span class="flow-step-badge">STEP 3</span>
-            <h4>手術翌日の診察</h4>
-            <p>翌朝にご来院いただき、眼帯を外して術後の経過を確認します。眼の状態に問題がなければ、日常生活の制限を段階的に解除していきます。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 専門外来・特別手術の連携医師 -->
-  <section id="specialists" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-en">Specialists</span>
-        <h2 class="section-title">専門外来・特別手術 担当医師</h2>
-      </div>
-      <div class="doctors-grid">
-        <div class="doctor-card">
-          <div class="doctor-dept">神経眼科・網膜色素変性症外来</div>
-          <div class="doctor-name">齋藤 司朗 先生</div>
-          <div class="doctor-affil">鹿児島大学大学院 医歯学総合研究科 眼科学分野（非常勤）</div>
-        </div>
-        <div class="doctor-card">
-          <div class="doctor-dept">涙道外来</div>
-          <div class="doctor-name">木村 勝哲 先生</div>
-          <div class="doctor-affil">医学博士／鹿児島大学病院 眼科 非常勤医師（涙道担当）／済生会川内病院 眼科</div>
-        </div>
-        <div class="doctor-card">
-          <div class="doctor-dept">網膜硝子体外来</div>
-          <div class="doctor-name">土居 範仁 先生</div>
-          <div class="doctor-affil">今村総合病院 統括部長／医学博士／日本眼科学会認定 眼科専門医</div>
-        </div>
-        <div class="doctor-card">
-          <div class="doctor-dept">特別外来</div>
-          <div class="doctor-name">大野 新一郎 先生</div>
-          <div class="doctor-spec">専門分野：小児眼科</div>
-          <div class="doctor-affil">元・佐賀大学医学部眼科講師 ／ ハーバード大学・ボストン小児病院 博士研究員</div>
-        </div>
-        <div class="doctor-card">
-          <div class="doctor-dept">特別手術</div>
-          <div class="doctor-name">鈴木 茂揮 先生</div>
-          <div class="doctor-affil">鈴木眼科 院長（埼玉県北本市）／元・栗原眼科病院 副院長</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 診療時間・アクセス -->
-  <section id="access" class="section section-cream">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-en">Hours &amp; Access</span>
-        <h2 class="section-title">診療時間・アクセス</h2>
-      </div>
-
-      <div class="info-grid">
+  <main id="main-content">
+    <!-- メインビジュアル -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <table class="schedule-table">
-            <thead>
-              <tr>
-                <th>診療時間</th>
-                <th>月</th>
-                <th>火</th>
-                <th>水</th>
-                <th>木</th>
-                <th>金</th>
-                <th>土</th>
-                <th>日・祝</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="time-col">午前 9:00〜12:30</td>
-                <td>●</td>
-                <td>▲<br><small>〜12:00</small></td>
-                <td>●</td>
-                <td>●</td>
-                <td>●</td>
-                <td>●</td>
-                <td>／</td>
-              </tr>
-              <tr>
-                <td class="time-col">午後 14:00〜17:30</td>
-                <td>●</td>
-                <td>手術</td>
-                <td>●</td>
-                <td>●</td>
-                <td>／</td>
-                <td>／</td>
-                <td>／</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style="font-size:13px; color:var(--text-sub);">
-            ※火曜午前は12:00まで、火曜午後は手術専用となります（金・土曜も不定期で手術を実施）。<br>
-            ※休診日：日曜・祝日、金曜・土曜午後。<br>
-            ※お支払いについて：クレジットカードでのお支払いは対応しておりません（現金のみ）。
+          <div class="hero-emblem">
+            <span class="hero-emblem-en">La Fleur.</span>
+            <span>南国交通バス「十日町」徒歩約4分 ／ 駐車場47台完備</span>
+          </div>
+          <h1 class="hero-title">心安らぐ空間で、<br>専門医の連携と確かな診療を。</h1>
+          <p class="hero-desc">
+            たかひろ眼科では、一般眼科診療をはじめ、白内障や眼瞼下垂の日帰り手術に力を入れています。落ち着きのある院内環境と各分野の専門医との連携体制を整え、地域の皆さまの大切な視力をお守りします。
           </p>
+          <div class="hero-actions">
+            <a href="#surgery" class="btn-primary">日帰り手術のご案内</a>
+            <a href="#access" class="btn-outline">初診の方・問診票</a>
+          </div>
+        </div>
 
-          <!-- Googleカレンダー埋め込みエリア -->
-          <div class="calendar-wrapper">
-            <h3 class="calendar-title">診療カレンダー・特別手術日のご案内</h3>
-            <div id="google-calendar-area">
-              <div class="calendar-placeholder">
-                <strong>【診療カレンダー準備中】</strong><br>
-                公開時はここにGoogleカレンダーが表示され、<br>
-                休診日や特別手術日をクリニック側で更新できるようになります。
+        <div class="hero-visual">
+          <div class="hero-photo-main">
+            <img src="images/exterior.webp" alt="たかひろ眼科の洋館風の外観" fetchpriority="high" decoding="async">
+            <div class="img-placeholder">
+              <strong>【外観写真（大）】</strong><br>
+              images/exterior.webp
+            </div>
+          </div>
+          <div class="hero-photo-sub">
+            <img src="images/waiting-room.webp" alt="シャンデリアのある上品で落ち着いた待合室" decoding="async">
+            <div class="img-placeholder">
+              <strong>【待合室（小）】</strong><br>
+              images/waiting-room.webp
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お知らせ（Cloudflare Pages Functions経由でmicroCMSと安全に連携） -->
+    <section class="news-section" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="news-box">
+          <div class="news-header">
+            <h2 id="news-heading">お知らせ</h2>
+            <span class="news-note" id="news-status">最新の診療情報・休診案内</span>
+          </div>
+          <ul class="news-list" id="news-list">
+            <li class="news-item">
+              <div class="news-item-top">
+                <span class="news-date">2026.11.27</span>
+                <span class="news-tag">特別手術</span>
+                <span class="news-title-text">特別手術日・専門外来のスケジュールを更新いたしました。</span>
+              </div>
+            </li>
+            <li class="news-item">
+              <div class="news-item-top">
+                <span class="news-date">2026.11.01</span>
+                <span class="news-tag">お知らせ</span>
+                <span class="news-title-text">たかひろ眼科の公式ホームページを公開準備中です。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 当院の3つの特長 -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">Features</span>
+          <h2 class="section-title">たかひろ眼科の3つの特長</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-num">Feature 01</span>
+            <h3 class="feature-title">各分野の専門医による<br>外来・特別手術体制</h3>
+            <p class="feature-text">
+              一人の医師がすべての治療を担うのではなく、神経眼科・網膜疾患・涙道・眼瞼など各領域に精通した医師を大学病院や専門病院から招聘し、専門性の高い診療を行っています。
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-num">Feature 02</span>
+            <h3 class="feature-title">「家族に受けさせたい」と<br>思える誠実な医療</h3>
+            <p class="feature-text">
+              「自分や自分の家族が手術を受ける際に、心から信頼できる術者に委ねたい」という想いを原点に、適切な術前検査と負担の少ない丁寧な日帰り手術を追求しています。
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-num">Feature 03</span>
+            <h3 class="feature-title">大学病院・基幹病院との<br>強固な病診連携</h3>
+            <p class="feature-text">
+              鹿児島大学病院や地域の基幹病院とのネットワークを活かし、より高度な検査や入院加療が必要な際も、専門外来へ迅速におつなぎできる連携体制を整えています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 院内のご案内・設備ギャラリー -->
+    <section id="gallery" class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">Clinic Atmosphere</span>
+          <h2 class="section-title">院内のご案内・設備</h2>
+        </div>
+        <p class="gallery-intro">
+          患者さまが診察や手術の前後を緊張せずリラックスしてお過ごしいただけるよう、温かみのある空間づくりとバリアフリー設備を整えております。
+        </p>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gallery-photo">
+              <img src="images/waiting-room-sub.webp" alt="広々とした清潔感のある待合室と受付" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/waiting-room-sub.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>開放的で明るい待合室</h3>
+              <p>シャンデリアや柔らかな照明が心地よい、ゆったりとお待ちいただける空間です。</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-photo">
+              <img src="images/consultation-room.webp" alt="クラシカルな家具のある落ち着いたご相談スペース" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/consultation-room.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>落ち着いたご説明スペース</h3>
+              <p>手術前のご相談やご説明も、周囲を気にせず落ち着いてお話しいただけます。</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-photo">
+              <img src="images/recovery-room.webp" alt="日帰り手術の前後にお休みいただける回復室" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/recovery-room.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>日帰り手術用の回復室</h3>
+              <p>手術の前後にリクライニングチェアやベッドでゆっくりお休みいただけます。</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-photo">
+              <img src="images/parking.webp" alt="たかひろ眼科の広い無料駐車場と建物外観" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/parking.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>47台分の広い無料駐車場</h3>
+              <p>お車でも安心してご来院いただけるよう、ゆったりとした無料駐車場をご用意しています。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="facility-badges">
+          <span class="facility-badge">✓ 院内全面バリアフリー</span>
+          <span class="facility-badge">✓ エレベーター完備</span>
+          <span class="facility-badge">✓ 車椅子設置・対応トイレ</span>
+          <span class="facility-badge">✓ 敷地内全面禁煙</span>
+          <span class="facility-badge">✓ 難病指定医配置</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 院長のご挨拶 -->
+    <section class="section">
+      <div class="container message-grid">
+        <div class="message-img">
+          <img src="images/consultation-illust.webp" alt="患者様に丁寧にご説明するイメージイラスト" loading="lazy" decoding="async">
+          <div class="img-placeholder">images/consultation-illust.webp</div>
+        </div>
+        <div>
+          <span class="section-en">Greeting</span>
+          <h2 class="message-lead">これまでの経験を活かし、<br>姶良市の皆さまの目の健康を守ります。</h2>
+          <p class="message-body">
+            岩手医科大学を卒業後、鹿児島大学眼科や埼玉県の栗原眼科病院にて、目の病気の診断から治療、手術まで幅広く経験を積んでまいりました。現在はここ姶良市で開業し、地域の皆さまに安心してご相談いただける眼科医療を目指しております。<br><br>
+            院内は全面バリアフリー・エレベーター完備で、手術後の回復室もご用意しております。見え方の違和感や目のことでお困りの際は、どうぞお気軽にご相談ください。
+          </p>
+          <p class="message-sign">
+            <span class="message-qual">日本眼科学会認定 眼科専門医</span>
+            たかひろ眼科 院長　福島 孝弘
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 診療・日帰り手術 -->
+    <section id="surgery" class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">Medical &amp; Surgery</span>
+          <h2 class="section-title">力を入れている診療・日帰り手術</h2>
+        </div>
+
+        <div class="surgery-cards">
+          <div class="surgery-card">
+            <h3>白内障手術（日帰り）</h3>
+            <p>
+              濁った水晶体を取り除き、人工の眼内レンズを挿入する手術です。患者さまの生活スタイルに合わせて単焦点レンズ（保険適用）および多焦点レンズ（選定療養）をお選びいただけます。
+            </p>
+            <div class="surgery-meta">
+              <strong>手術時間の目安：</strong>約10分前後<br>
+              <strong>多焦点眼内レンズ（選定療養）：</strong>片眼 35万〜39万円［税込］<br>
+              <small>※多焦点レンズは夜間の光のにじみ（ハロー・グレア）等が生じる場合があります。適応は検査のうえ医師がご説明します。</small>
+            </div>
+          </div>
+
+          <div class="surgery-card">
+            <h3>眼瞼下垂（がんけんかすい）手術</h3>
+            <p>
+              まぶたが下がって視界が狭くなったり、肩こりや頭痛の原因にもなる眼瞼下垂に対する手術です。機能面の改善を重視し、丁寧な診察のうえで治療方針をご案内します。
+            </p>
+            <div class="surgery-meta">
+              <strong>手術時間の目安：</strong>約20分前後<br>
+              <strong>麻酔・緊張軽減：</strong>点眼麻酔や局所麻酔に加え、状態に応じて抗不安薬の静脈注射を行い、リラックスした状態で受けていただけます。
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-box">
+          <h3 class="flow-title">日帰り手術の流れ（火曜午後 ／ 金・土曜も不定期実施）</h3>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <span class="flow-step-badge">STEP 1</span>
+              <h4>ご予約・術前検査・レンズ選択</h4>
+              <p>眼の詳しいデータ測定や血液検査を行います。安全確認のため必要に応じて内科受診をお願いする場合があります。白内障の場合はレンズの種類を選択します。</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-badge">STEP 2</span>
+              <h4>手術当日（滞在目安：2〜3時間）</h4>
+              <p>抗不安薬の静脈注射等で緊張を和らげ、負担を抑えて手術を行います。回復室でゆっくりお休みいただいた後、ご帰宅いただきます。（※遠方の方は近隣ホテル泊での対応も可能です）</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-badge">STEP 3</span>
+              <h4>手術翌日の診察</h4>
+              <p>翌朝にご来院いただき、眼帯を外して術後の経過を確認します。眼の状態に問題がなければ、日常生活の制限を段階的に解除していきます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 専門外来・特別手術の連携医師 -->
+    <section id="specialists" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">Specialists</span>
+          <h2 class="section-title">専門外来・特別手術 担当医師</h2>
+        </div>
+        <div class="doctors-grid">
+          <div class="doctor-card">
+            <div class="doctor-dept">神経眼科・網膜色素変性症外来</div>
+            <h3 class="doctor-name">齋藤 司朗 先生</h3>
+            <div class="doctor-affil">鹿児島大学大学院 医歯学総合研究科 眼科学分野（非常勤）</div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-dept">涙道外来</div>
+            <h3 class="doctor-name">木村 勝哲 先生</h3>
+            <div class="doctor-affil">医学博士／鹿児島大学病院 眼科 非常勤医師（涙道担当）／済生会川内病院 眼科</div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-dept">網膜硝子体外来</div>
+            <h3 class="doctor-name">土居 範仁 先生</h3>
+            <div class="doctor-affil">今村総合病院 統括部長／医学博士／日本眼科学会認定 眼科専門医</div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-dept">特別外来</div>
+            <h3 class="doctor-name">大野 新一郎 先生</h3>
+            <div class="doctor-spec">専門分野：小児眼科</div>
+            <div class="doctor-affil">元・佐賀大学医学部眼科講師 ／ ハーバード大学・ボストン小児病院 博士研究員</div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-dept">特別手術</div>
+            <h3 class="doctor-name">鈴木 茂揮 先生</h3>
+            <div class="doctor-affil">鈴木眼科 院長（埼玉県北本市）／元・栗原眼科病院 副院長</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 診療時間・アクセス -->
+    <section id="access" class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">Hours &amp; Access</span>
+          <h2 class="section-title">診療時間・アクセス</h2>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <table class="schedule-table">
+              <caption class="sr-only">たかひろ眼科 診療時間一覧</caption>
+              <thead>
+                <tr>
+                  <th scope="col">診療時間</th>
+                  <th scope="col">月</th>
+                  <th scope="col">火</th>
+                  <th scope="col">水</th>
+                  <th scope="col">木</th>
+                  <th scope="col">金</th>
+                  <th scope="col">土</th>
+                  <th scope="col">日・祝</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="time-col">午前 9:00〜12:30</th>
+                  <td>●</td>
+                  <td>▲<br><small>〜12:00</small></td>
+                  <td>●</td>
+                  <td>●</td>
+                  <td>●</td>
+                  <td>●</td>
+                  <td>／</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="time-col">午後 14:00〜17:30</th>
+                  <td>●</td>
+                  <td>手術</td>
+                  <td>●</td>
+                  <td>●</td>
+                  <td>／</td>
+                  <td>／</td>
+                  <td>／</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="schedule-note">
+              ※火曜午前は12:00まで、火曜午後は手術専用となります（金・土曜も不定期で手術を実施）。<br>
+              ※休診日：日曜・祝日、金曜・土曜午後。<br>
+              ※お支払いについて：クレジットカードでのお支払いは対応しておりません（現金のみ）。
+            </p>
+
+            <!-- Googleカレンダー埋め込みエリア -->
+            <div class="calendar-wrapper">
+              <h3 class="calendar-title">診療カレンダー・特別手術日のご案内</h3>
+              <div id="google-calendar-area">
+                <div class="calendar-placeholder">
+                  <strong>【診療カレンダー準備中】</strong><br>
+                  公開時はここにGoogleカレンダーが表示され、<br>
+                  休診日や特別手術日をクリニック側で更新できるようになります。
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="access-card">
-          <dl class="access-dl">
-            <dt>医院名</dt>
-            <dd>たかひろ眼科（院長：福島 孝弘）</dd>
-            <dt>住所</dt>
-            <dd>〒899-5421 鹿児島県姶良市東餅田433番13</dd>
-            <dt>電話番号 / FAX</dt>
-            <dd>TEL：0995-55-6000 ／ FAX：0995-55-6622</dd>
-            <dt>アクセス・駐車場</dt>
-            <dd>
-              南国交通バス「十日町」より徒歩約4分<br>
-              JR日豊本線「帖佐駅」より徒歩約9分<br>
-              駐車場 47台完備（無料）
-            </dd>
-            <dt>院内設備</dt>
-            <dd>全面禁煙・院内バリアフリー・エレベーター・車椅子設置・車椅子対応トイレ</dd>
-          </dl>
+          <div class="access-card">
+            <dl class="access-dl">
+              <dt>医院名</dt>
+              <dd>たかひろ眼科（院長：福島 孝弘）</dd>
+              <dt>住所</dt>
+              <dd>〒899-5421 鹿児島県姶良市東餅田433番13</dd>
+              <dt>電話番号 / FAX</dt>
+              <dd>TEL：<a href="tel:0995556000" class="tel-link">0995-55-6000</a> ／ FAX：0995-55-6622</dd>
+              <dt>アクセス・駐車場</dt>
+              <dd>
+                南国交通バス「十日町」より徒歩約4分<br>
+                JR日豊本線「帖佐駅」より徒歩約9分<br>
+                駐車場 47台完備（無料）
+              </dd>
+              <dt>院内設備</dt>
+              <dd>全面禁煙・院内バリアフリー・エレベーター・車椅子設置・車椅子対応トイレ</dd>
+            </dl>
 
-          <!-- Googleマップ埋め込み（姶良市東餅田433-13 たかひろ眼科） -->
-          <div class="map-box">
-            <iframe
-              title="たかひろ眼科 アクセスマップ"
-              src="https://maps.google.com/maps?q=たかひろ眼科+鹿児島県姶良市東餅田433番13&t=m&z=16&output=embed&iwloc=near"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-
-          <!-- 問診票PDF（questionnaire.pdf をindex.htmlと同じフォルダに置く） -->
-          <div class="pdf-box">
-            <div style="font-size:13.5px;">
-              <strong>初診の方へ（問診票ダウンロード）</strong><br>
-              <span style="color:var(--text-sub); font-size:12px;">事前に印刷・ご記入いただくと受付がスムーズです</span>
+            <div class="map-box">
+              <iframe
+                title="たかひろ眼科 アクセスマップ"
+                src="https://maps.google.com/maps?q=たかひろ眼科+鹿児島県姶良市東餅田433番13&t=m&z=16&output=embed&iwloc=near"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
             </div>
-            <a href="questionnaire.pdf" target="_blank" rel="noopener" class="btn-outline" style="padding:9px 16px; font-size:13px;">問診票 PDF</a>
+
+            <div class="pdf-box">
+              <div class="pdf-info">
+                <strong>初診の方へ（問診票ダウンロード）</strong>
+                <span class="pdf-sub">事前に印刷・ご記入いただくと受付がスムーズです</span>
+              </div>
+              <a href="questionnaire.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pdf">問診票 PDF</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- フッター -->
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
         <div>
-          <div style="font-family:var(--font-en); font-style:italic; color:var(--accent-soft); font-size:14px;">La Fleur. — Takahiro Ophthalmology Clinic</div>
-          <div style="font-family:var(--font-serif); font-size:21px; font-weight:700; margin-bottom:8px;">たかひろ眼科</div>
-          <p>〒899-5421 鹿児島県姶良市東餅田433番13<br>TEL：0995-55-6000 ／ 駐車場47台完備</p>
+          <div class="footer-en">La Fleur. — Takahiro Ophthalmology Clinic</div>
+          <div class="footer-brand">たかひろ眼科</div>
+          <p>〒899-5421 鹿児島県姶良市東餅田433番13<br>TEL：<a href="tel:0995556000" class="footer-tel-link">0995-55-6000</a> ／ 駐車場47台完備</p>
         </div>
         <div>
           <p>【診療時間】<br>月・水・木：9:00〜12:30 / 14:00〜17:30<br>火：9:00〜12:00（午後 手術）<br>金・土：9:00〜12:30（午後 休診）</p>
@@ -1362,87 +1449,118 @@
   </footer>
 
   <!-- =========================================================
-       ★ 来週、先生のアカウント設定後にここだけ書き換えます
+       ★ 来週、先生のカレンダーIDだけここへ貼り付けます
+       （microCMSのキーはHTMLには書かず、Cloudflare側へ設定します）
        ========================================================= -->
   <script>
     const CLINIC_CONFIG = {
       // ① Googleカレンダーの公開ID（例: "abc123xyz@group.calendar.google.com"）
       googleCalendarId: "",
 
-      // ② microCMSのサービスID（例: "takahiro-ganka" ※URLの〇〇.microcms.ioの部分）
-      microcmsServiceDomain: "",
-
-      // ③ microCMSのGET専用APIキー（読み取り専用キー）
-      microcmsApiKey: "",
-
-      // ④ microCMSのエンドポイント名（手順書通りに作れば "news" のままでOK）
-      microcmsEndpoint: "news"
+      // ② Cloudflare Pages Functions 経由のお知らせ取得URL（このままでOK）
+      newsApiUrl: "/api/news"
     };
 
-    // HTMLエスケープ処理（安全対策）
-    function escapeHTML(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    // 画像読み込み失敗時の安全フォールバック
+    document.querySelectorAll("img").forEach((img) => {
+      const showPlaceholder = () => {
+        img.style.display = "none";
+        const placeholder = img.nextElementSibling;
+        if (placeholder && placeholder.classList.contains("img-placeholder")) {
+          placeholder.classList.add("is-visible");
+        }
+      };
+      img.addEventListener("error", showPlaceholder);
+      if (img.complete && img.naturalWidth === 0) {
+        showPlaceholder();
+      }
+    });
 
-    // 日付フォーマット（2026-11-25T... → 2026.11.25）
+    // 日付フォーマット（2026-11-27T... → 2026.11.27）
     function formatDate(isoString) {
       if (!isoString) return "";
       const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return "";
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const day = String(d.getDate()).padStart(2, "0");
       return `${y}.${m}.${day}`;
     }
 
-    // Googleカレンダーの読み込み
+    // Googleカレンダーの安全な埋め込み（innerHTML不使用）
     if (CLINIC_CONFIG.googleCalendarId) {
       const calArea = document.getElementById("google-calendar-area");
-      const src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CLINIC_CONFIG.googleCalendarId)}&ctz=Asia%2FTokyo&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
-      calArea.innerHTML = `<iframe class="calendar-iframe" src="${src}" title="たかひろ眼科 診療カレンダー"></iframe>`;
+      const iframe = document.createElement("iframe");
+      iframe.className = "calendar-iframe";
+      iframe.title = "たかひろ眼科 診療カレンダー";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CLINIC_CONFIG.googleCalendarId)}&ctz=Asia%2FTokyo&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
+      calArea.replaceChildren(iframe);
     }
 
-    // microCMSからお知らせを取得
-    if (CLINIC_CONFIG.microcmsServiceDomain && CLINIC_CONFIG.microcmsApiKey) {
-      const url = `https://${CLINIC_CONFIG.microcmsServiceDomain}.microcms.io/api/v1/${CLINIC_CONFIG.microcmsEndpoint}?limit=5&orders=-publishedAt`;
-      fetch(url, {
-        headers: { "X-MICROCMS-API-KEY": CLINIC_CONFIG.microcmsApiKey }
-      })
-      .then(res => {
-        if (!res.ok) throw new Error("Fetch failed");
+    // お知らせの安全な描画（createElement + textContent でXSS対策）
+    function renderNewsItems(contents) {
+      const listEl = document.getElementById("news-list");
+      if (!Array.isArray(contents) || contents.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "news-item";
+        emptyLi.textContent = "現在、新しいお知らせはありません。";
+        listEl.replaceChildren(emptyLi);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      contents.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "news-item";
+
+        const top = document.createElement("div");
+        top.className = "news-item-top";
+
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "news-date";
+        dateSpan.textContent = formatDate(item.publishedAt || item.createdAt);
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "news-tag";
+        const cat = Array.isArray(item.category) ? item.category[0] : (item.category || "お知らせ");
+        tagSpan.textContent = typeof cat === "string" ? cat : "お知らせ";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "news-title-text";
+        titleSpan.textContent = item.title || "";
+
+        top.append(dateSpan, tagSpan, titleSpan);
+        li.appendChild(top);
+
+        if (item.body) {
+          const bodyDiv = document.createElement("div");
+          bodyDiv.className = "news-body-text";
+          bodyDiv.textContent = item.body;
+          li.appendChild(bodyDiv);
+        }
+
+        fragment.appendChild(li);
+      });
+
+      listEl.replaceChildren(fragment);
+    }
+
+    // /api/news（Cloudflare Pages Functions）からお知らせを取得
+    fetch(CLINIC_CONFIG.newsApiUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error("Not ready");
         return res.json();
       })
-      .then(data => {
-        const listEl = document.getElementById("news-list");
-        if (!data.contents || data.contents.length === 0) {
-          listEl.innerHTML = `<li class="news-item">現在、新しいお知らせはありません。</li>`;
-          return;
+      .then((data) => {
+        if (data && Array.isArray(data.contents)) {
+          renderNewsItems(data.contents);
         }
-        listEl.innerHTML = data.contents.map(item => {
-          const dateStr = formatDate(item.publishedAt || item.createdAt);
-          const cat = Array.isArray(item.category) ? item.category[0] : (item.category || "お知らせ");
-          const bodyHtml = item.body ? `<div class="news-body-text">${escapeHTML(item.body)}</div>` : "";
-          return `
-            <li class="news-item">
-              <div class="news-item-top">
-                <span class="news-date">${escapeHTML(dateStr)}</span>
-                <span class="news-tag">${escapeHTML(cat)}</span>
-                <span class="news-title-text">${escapeHTML(item.title)}</span>
-              </div>
-              ${bodyHtml}
-            </li>
-          `;
-        }).join("");
       })
       .catch(() => {
-        // 通信エラー時はデフォルト表示を維持
+        // GitHub Pagesでの確認中や未設定時は仮のお知らせを維持
       });
-    }
   </script>
 </body>
 </html>
