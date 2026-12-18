@@ -503,7 +503,7 @@
       color: var(--text-sub);
     }
 
-    /* 院内ギャラリー */
+    /* 院内ギャラリー（3列×2段＝6枚） */
     .gallery-intro {
       text-align: center;
       max-width: 720px;
@@ -514,8 +514,8 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
       margin-bottom: 28px;
     }
 
@@ -542,17 +542,17 @@
 
     .gallery-item:hover .gallery-photo img { transform: scale(1.03); }
 
-    .gallery-caption { padding: 14px 14px 16px; }
+    .gallery-caption { padding: 14px 16px 18px; }
 
     .gallery-caption h3 {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--primary);
       margin-bottom: 4px;
     }
 
     .gallery-caption p {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-sub);
       line-height: 1.55;
     }
@@ -664,6 +664,61 @@
       border-radius: 4px;
       font-size: 13px;
       color: var(--text-main);
+    }
+
+    /* 手術室紹介ブロック */
+    .surgery-env-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      outline: 1px solid var(--bg-warm);
+      outline-offset: -6px;
+      border-radius: 6px;
+      padding: 28px;
+      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .surgery-env-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: #e8e2d7;
+      border: 1px solid var(--border);
+    }
+
+    .surgery-env-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .surgery-env-label {
+      display: block;
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent-text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .surgery-env-body h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .surgery-env-body p {
+      font-size: 14.5px;
+      color: var(--text-sub);
     }
 
     .flow-box {
@@ -968,6 +1023,7 @@
       .features-grid,
       .message-grid,
       .surgery-cards,
+      .surgery-env-box,
       .flow-steps,
       .info-grid {
         grid-template-columns: 1fr;
@@ -976,6 +1032,7 @@
       .hero-visual { padding-left: 12px; padding-bottom: 28px; }
       .hero-photo-sub { width: 52%; }
       .news-box { padding: 18px; margin-top: 0; }
+      .surgery-env-box { padding: 20px; }
       .pdf-box { flex-direction: column; text-align: center; }
     }
 
@@ -1165,6 +1222,28 @@
 
           <div class="gallery-item">
             <div class="gallery-photo">
+              <img src="images/family-room.webp" alt="付き添いのご家族がゆったりお待ちいただける家族控室" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/family-room.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>付き添いの方のための家族控室</h3>
+              <p>手術や診察でお待ちの間も、ご家族が落ち着いてお過ごしいただける専用のお部屋です。</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-photo">
+              <img src="images/elevator.webp" alt="車椅子やご高齢の方も安心して移動できる院内エレベーター" loading="lazy" decoding="async">
+              <div class="img-placeholder">images/elevator.webp</div>
+            </div>
+            <div class="gallery-caption">
+              <h3>院内バリアフリー・エレベーター</h3>
+              <p>段差のないフラットな設計とエレベーターを完備し、どなたでも安心してお過ごしいただけます。</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-photo">
               <img src="images/parking.webp" alt="たかひろ眼科の広い無料駐車場と建物外観" loading="lazy" decoding="async">
               <div class="img-placeholder">images/parking.webp</div>
             </div>
@@ -1239,6 +1318,22 @@
               <strong>手術時間の目安：</strong>約20分前後<br>
               <strong>麻酔・緊張軽減：</strong>点眼麻酔や局所麻酔に加え、状態に応じて抗不安薬の静脈注射を行い、リラックスした状態で受けていただけます。
             </div>
+          </div>
+        </div>
+
+        <!-- 手術室紹介ブロック -->
+        <div class="surgery-env-box">
+          <div class="surgery-env-photo">
+            <img src="images/surgery-room.webp" alt="清潔管理されたたかひろ眼科の手術室と眼科用顕微鏡" loading="lazy" decoding="async">
+            <div class="img-placeholder">images/surgery-room.webp</div>
+          </div>
+          <div class="surgery-env-body">
+            <span class="surgery-env-label">Operating Room</span>
+            <h3>清潔管理された専用手術室で、<br>安心の日帰り手術を。</h3>
+            <p>
+              当院では、衛生管理を徹底した専用の手術室に眼科用手術顕微鏡や手術装置を備え、安全面と衛生面に配慮した環境で日帰り手術を行っています。<br><br>
+              手術の際は点眼麻酔や局所麻酔に加え、必要に応じて緊張を和らげる点滴（抗不安薬の静脈注射）にも対応し、安心して手術を受けていただけるよう配慮しております。
+            </p>
           </div>
         </div>
 
