@@ -235,7 +235,7 @@
     .hero {
       position: relative;
       background: linear-gradient(180deg, var(--bg-cream) 0%, #f4efe6 100%);
-      padding: 48px 0 76px;
+      padding: 48px 0 56px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -373,93 +373,6 @@
 
     .img-placeholder.is-visible {
       display: flex;
-    }
-
-    /* お知らせ */
-    .news-section {
-      padding: 0;
-    }
-
-    .news-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      outline: 1px solid var(--accent-soft);
-      outline-offset: -5px;
-      border-radius: 6px;
-      padding: 26px 34px;
-      margin-top: -36px;
-      position: relative;
-      z-index: 10;
-      box-shadow: 0 8px 24px rgba(28, 67, 92, 0.06);
-    }
-
-    .news-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .news-header h2 {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      color: var(--primary);
-    }
-
-    .news-note {
-      font-size: 12px;
-      color: var(--accent-text);
-      font-weight: 500;
-    }
-
-    .news-list { list-style: none; }
-
-    .news-item {
-      padding: 11px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 14px;
-    }
-
-    .news-item:last-child { border-bottom: none; }
-
-    .news-item-top {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .news-date {
-      color: var(--text-sub);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .news-tag {
-      background-color: var(--bg-cream);
-      color: var(--primary);
-      border: 1px solid var(--accent-soft);
-      font-size: 11px;
-      padding: 2px 9px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-
-    .news-title-text {
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .news-body-text {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--text-sub);
-      padding-left: 2px;
-      white-space: pre-line;
     }
 
     /* 3つの特長 */
@@ -960,6 +873,87 @@
       border: 0;
     }
 
+    /* お知らせ（診療カレンダーの上・全幅） */
+    .news-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      outline: 1px solid var(--accent-soft);
+      outline-offset: -5px;
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-top: 32px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .news-header h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .news-note {
+      font-size: 12px;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .news-list { list-style: none; }
+
+    .news-item {
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .news-item:last-child { border-bottom: none; }
+
+    .news-item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .news-date {
+      color: var(--text-sub);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .news-tag {
+      background-color: var(--bg-cream);
+      color: var(--primary);
+      border: 1px solid var(--accent-soft);
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .news-title-text {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .news-body-text {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+      padding-left: 2px;
+      white-space: pre-line;
+    }
+
     /* 全幅診療カレンダーエリア */
     .calendar-wrapper {
       background: #fff;
@@ -968,7 +962,7 @@
       outline-offset: -6px;
       border-radius: 6px;
       padding: 24px 28px;
-      margin-top: 32px;
+      margin-top: 24px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     }
 
@@ -1065,7 +1059,7 @@
       .header-contact { flex-direction: column; gap: 8px; }
       .nav-list { flex-wrap: wrap; }
       .nav-list a { padding: 9px 11px; font-size: 12.5px; }
-      .hero { padding: 32px 0 56px; }
+      .hero { padding: 32px 0 40px; }
       .hero-grid,
       .features-grid,
       .message-grid,
@@ -1078,9 +1072,9 @@
       .hero-title { font-size: 24px; }
       .hero-visual { padding-left: 12px; padding-bottom: 28px; }
       .hero-photo-sub { width: 52%; }
-      .news-box { padding: 18px; margin-top: 0; }
       .surgery-env-box { padding: 20px; }
       .pdf-box { flex-direction: column; text-align: center; }
+      .news-box,
       .calendar-wrapper { padding: 18px; }
       .calendar-iframe { height: 420px; }
     }
@@ -1159,34 +1153,6 @@
               images/waiting-room.webp
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- お知らせ（Cloudflare Pages Functions経由でmicroCMSと安全に連携） -->
-    <section class="news-section" aria-labelledby="news-heading">
-      <div class="container">
-        <div class="news-box">
-          <div class="news-header">
-            <h2 id="news-heading">お知らせ</h2>
-            <span class="news-note" id="news-status">最新の診療情報・休診案内</span>
-          </div>
-          <ul class="news-list" id="news-list">
-            <li class="news-item">
-              <div class="news-item-top">
-                <span class="news-date">2026.11.27</span>
-                <span class="news-tag">特別手術</span>
-                <span class="news-title-text">特別手術日・専門外来のスケジュールを更新いたしました。</span>
-              </div>
-            </li>
-            <li class="news-item">
-              <div class="news-item-top">
-                <span class="news-date">2026.11.01</span>
-                <span class="news-tag">お知らせ</span>
-                <span class="news-title-text">休診日や特別手術日の最新情報は、下記の診療カレンダーまたはお電話（0995-55-6000）にてご確認ください。</span>
-              </div>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
@@ -1549,6 +1515,30 @@
           </div>
         </div>
 
+        <!-- お知らせ（Cloudflare Pages Functions経由でmicroCMSと安全に連携） -->
+        <div class="news-box" aria-labelledby="news-heading">
+          <div class="news-header">
+            <h3 id="news-heading">お知らせ</h3>
+            <span class="news-note" id="news-status">最新の診療情報・休診案内</span>
+          </div>
+          <ul class="news-list" id="news-list">
+            <li class="news-item">
+              <div class="news-item-top">
+                <span class="news-date">2026.11.27</span>
+                <span class="news-tag">特別手術</span>
+                <span class="news-title-text">特別手術日・専門外来のスケジュールを更新いたしました。</span>
+              </div>
+            </li>
+            <li class="news-item">
+              <div class="news-item-top">
+                <span class="news-date">2026.11.01</span>
+                <span class="news-tag">お知らせ</span>
+                <span class="news-title-text">休診日や特別手術日の最新情報は、下記の診療カレンダーまたはお電話（0995-55-6000）にてご確認ください。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
         <!-- Googleカレンダー埋め込みエリア（全幅） -->
         <div class="calendar-wrapper">
           <div class="calendar-header">
@@ -1625,7 +1615,7 @@
       return `${y}.${m}.${day}`;
     }
 
-    // Googleカレンダーの安全な埋め込み（PC＝月曜始まり月表示・全幅 / スマホ＝予定リスト自動切替）
+    // Googleカレンダーの安全な埋め込み（PC＝月曜始まり月表示・全幅 / スマホ＝予定リスト自動切替 / 日本語固定）
     if (CLINIC_CONFIG.googleCalendarId) {
       const calArea = document.getElementById("google-calendar-area");
       const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -1640,7 +1630,7 @@
         const targetMode = mobileQuery.matches ? "AGENDA" : "MONTH";
         if (targetMode === currentMode) return;
         currentMode = targetMode;
-        iframe.src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CLINIC_CONFIG.googleCalendarId)}&ctz=Asia%2FTokyo&wkst=2&mode=${targetMode}&bgcolor=%23ffffff&color=%231c435c&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
+        iframe.src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CLINIC_CONFIG.googleCalendarId)}&hl=ja&ctz=Asia%2FTokyo&wkst=2&mode=${targetMode}&bgcolor=%23ffffff&color=%231c435c&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
       };
 
       updateCalendarSrc();
